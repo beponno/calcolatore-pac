@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcola il tuo PAC GRATIS con l'IA - Piano Accumulo Capitale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+        
+        .user-message {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+        
+        .ai-message {
+            background: white;
+            border: 1px solid #ddd;
+        }
+        
+        .input-container {
+            display: flex;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #ddd;
+            gap: 10px;
+        }
+        
+        #userInput {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        #userInput:focus {
+            border-color: #667eea;
+        }
+        
+        #sendButton {
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        #sendButton:hover {
+            background: #5568d3;
+        }
+        
+        #sendButton:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .brokers-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .brokers-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .broker-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-decoration: none;
+            display: block;
+            transition: transform 0.3s;
+        }
+        
+        .broker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .broker-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .broker-benefit {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .disclaimer {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .chat-messages {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Calcola il tuo PAC GRATIS con l'IA</h1>
+            <p class="subtitle">Simula il tuo Piano di Accumulo Capitale in pochi secondi</p>
+        </header>
+        
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    👋 Ciao! Scrivimi la tua simulazione PAC. Esempio: 
+                    <br><br>
+                    <em>"Simula un PAC di 50€ al mese per 20 anni su VWCE con rendimento 7%"</em>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Es: Simula PAC 50€ per 20 anni su VWCE..."
+                    onkeypress="if(event.key === 'Enter') sendMessage()"
+                >
+                <button id="sendButton" onclick="sendMessage()">Invia</button>
+            </div>
+        </div>
+        
+        <div class="brokers-section">
+            <h2>💰Vuoi APRIRE CONTO PER INIZIARE A INVESTIRE?</h2>
+            
+            <a href="YOUR_TRADE_REPUBLIC_LINK" class="broker-card" target="_blank">
+                <div class="broker-name">Trade Republic</div>
+                <div class="broker-benefit">✅ PAC su 4.500 ETF GRATIS | 0€ commissioni</div>
+            </a>
+            
+            <a href="YOUR_SCALABLE_LINK" class="broker-card" target="_blank">
+                <div class="broker-name">Scalable Capital</div>
+                <div class="broker-benefit">✅ PAC su ETF GRATIS | Commissioni basse</div>
+            </a>
+            
+            <a href="YOUR_FINECO_LINK" class="broker-card" target="_blank">
+                <div class="broker-name">Fineco</div>
+                <div class="broker-benefit">✅ Broker italiano affidabile | PAC da 2€</div>
+            </a>
+            
+            <div class="disclaimer">
+                ⚠️ <strong>Disclaimer:</strong> Questo sito non fornisce consulenza finanziaria. 
+                I risultati passati non garantiscono Rendimenti futuri. Investire comporta rischi. 
+                I link sopra sono link di affiliazione (guadagniamo commissioni se apri conti).
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ IMPORTANTE: Sostituisci con la tua API KEY di Google Gemini
+        // Ottienila GRATIS qui: https://aistudio.google.com/apikey
+        const API_KEY = 'INSERISCI_QUI_LA_TUA_API_KEY_GEMINI';
+        
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const button = document.getElementById('sendButton');
+            const messages = document.getElementById('chatMessages');
+            
+            const userText = input.value.trim();
+            if (!userText) return;
+            
+            // Mostra messaggio utente
+            messages.innerHTML += `
+                <div class="message user-message">
+                    ${userText}
+                </div>
+            `;
+            
+            input.value = '';
+            button.disabled = true;
+            button.textContent = 'Caricamento...';
+            
+            // Mostra caricamento
+            messages.innerHTML += `
+                <div class="message ai-message loading" id="loading">
+                    ⏳ Sto calcolando...
+                </div>
+            `;
+            
+            messages.scrollTop = messages.scrollHeight;
+            
+            try {
+                // Chiama API Gemini
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [{
+                                    text: `Sei un assistente finanziario esperto in PAC (Piano di Accumulo Capitale). 
+                                    Calcola e spiega in modo semplice e chiaro. Usa formattazione markdown.
+                                    Ecco la richiesta dell'utente: ${userText}`
+                                }]
+                            }],
+                            generationConfig: {
+                                temperature: 0.7,
+                                topK: 40,
+                                topP: 0.95,
+                                maxOutputTokens: 1024
+                            }
+                        })
+                    }
+                );
+                
+                const data = await response.json();
+                
+                // Rimuovi loading
+                document.getElementById('loading').remove();
+                
+                if (data.candidates && data.candidates[0].content) {
+                    const aiText = data.candidates[0].content.parts[0].text;
+                    
+                    // Converti markdown in HTML (semplificato)
+                    let htmlText = aiText
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                        .replace(/\n/g, '<br>');
+                    
+                    messages.innerHTML += `
+                        <div class="message ai-message">
+                            ${htmlText}
+                        </div>
+                    `;
+                } else {
+                    messages.innerHTML += `
+                        <div class="message ai-message">
+                            ❌ Errore: Non ho ricevuto una risposta valida. Riprova.
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('loading').remove();
+                messages.innerHTML += `
+                    <div class="message ai-message">
+                        ❌ Errore: ${error.message}. Riprova tra qualche minuto.
+                    </div>
+                `;
+            }
+            
+            button.disabled = false;
+            button.textContent = 'Invia';
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+</body>
+</html>
